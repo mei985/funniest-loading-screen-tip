@@ -8,7 +8,15 @@ TIP = (
 )
 
 
+def validate_tip(tip: str) -> str:
+    """Gate: one sentence, at most 25 words and 160 characters."""
+    if not tip.strip() or len(tip) > 160 or len(tip.split()) > 25:
+        raise ValueError("tip must be 1-160 chars and at most 25 words")
+    return tip
+
+
 def main() -> None:
+    validate_tip(TIP)
     output_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     output_path = os.path.join(output_dir, "entry.txt")
